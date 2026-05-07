@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>10 JS-Number-Methods</title>
+</head>
+
+<body>
+
+
+
+
+
+
+
+
+        <script>
+
+                console.log('method no 1:-"toFixed()"')
+                let costs = 9.999
+                console.log(costs.toFixed())
+
+                console.log("-------")
+
+                console.log('method no 2:-"toString()"')
+                let number = 255
+                let type = number.toString()
+                console.log(number)
+                console.log(type)
+                console.log(typeof number)
+                console.log(typeof type)
+
+                console.log("-------")
+
+                console.log('method no 3:-"toLocaleString()"')
+                let price = 2500000
+                console.log(price.toLocaleString("en-US"))
+
+                console.log("-------")
+
+                console.log('method no 4:-"Number()"')
+                console.log(Number("99.5"))
+                console.log(Number(false))
+
+                console.log("-------")
+
+                console.log('method no 5:-"parseInt()"')
+                let prices = "12.9";
+                console.log(parseInt(prices));
+
+                let Prices = "abc";
+                console.log(parseInt(Prices));
+
+                console.log("-------")
+
+                console.log('method no 6:-"parseFloat()"')
+                let doller = "0.99 dollars";
+                console.log(parseFloat(doller));
+
+                console.log("-------")
+
+                console.log('method no 7:-"isNaN()"')
+                console.log(isNaN("100"));
+
+                console.log("-------")
+
+                console.log('method no 8:-"isFinite()"')
+                console.log(isFinite(-9999));
+                console.log(isFinite(Infinity));
+                console.log(isFinite(NaN));
+
+                console.log("-------")
+
+                console.log('method no 9:-"Math.round()"')
+                console.log(Math.round(7.5));
+                console.log(Math.round(7.49));
+
+                console.log("-------")
+
+                console.log('method no 10:-"Math.abs()"')
+                let temp = -15.7;
+                console.log(Math.abs(temp));
+
+                console.log("-------")
+                // Examples
+
+                console.log('  Combined Example 1 (Price Formatting)')
+                console.log("You have a price as text and want a clean rounded value.")
+                console.log("Solve this by using toFixed(),parseFloat())")
+                let text = "99.987";
+                let result = Number(parseFloat(text).toFixed(2));
+                console.log(result);
+
+                console.log("-------")
+
+                console.log("Combined Example 2 (User Input Check)")
+                console.log("Check if input is valid and convert it.")
+                console.log("Solve this by using isNaN(),parseFloat(),Math.round()")
+
+                let input = "150.75";
+
+                if (!isNaN(input)) {
+                        let num = parseFloat(input);
+                        console.log(Math.round(num));
+                }
+
+                console.log("-------")
+
+                console.log("The final problem that is given to me to solve this:*..Convert it to a number,*.. Round it to 1 decimal place and *..Convert final result to string")
+
+                let productPrice = "45.678";
+                let finalResult = parseFloat(productPrice).toFixed(1)
+                console.log(finalResult)
+
+                console.log("-------")
+
+                console.log("Mini Project: Shopping Bill Calculator")
+
+                //  🎯 Goal:
+
+                // Calculate final price after:
+
+                // Converting input (string → number)
+                // Adding tax
+                // Rounding price
+                // Showing clean output
+                // 🧾 Scenario:
+
+                // A user enters price as a string:
+
+                // let price = "199.99";  // product price
+                // let taxRate = 0.15;    // 15% tax
+                // ✅ Your Task:
+                // Convert price to number
+                // Calculate tax amount
+                // Add tax to original price
+                // Round final price to 2 decimal places
+                // Show final result as string
+                // 🧠 Try First ❓
+
+                // 👉 Write the code yourself
+
+                // 💡 Expected Output (hint):
+
+                // Final price should look like:
+
+                // "229.99"
+
+                let inputPrice = "199.99";
+                let taxRate = 0.15;
+
+                let convertInNumber = parseFloat(inputPrice)
+                let texAmount = convertInNumber * taxRate
+                let finalAmount = convertInNumber + texAmount
+                console.log(finalAmount.toFixed(2))
+        </script>
+</body>
+
+</html>
