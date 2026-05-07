@@ -1,0 +1,197 @@
+
+<style>
+  .container { padding: 1.5rem 0; max-width: 660px; }
+  .method-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+  .badge { display: inline-block; background: var(--color-background-info); color: var(--color-text-info); font-size: 12px; padding: 3px 10px; border-radius: var(--border-radius-md); margin-bottom: 10px; font-weight: 500; }
+  .method-name { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 6px; }
+  .desc { font-size: 14px; color: var(--color-text-secondary); margin: 0 0 14px; line-height: 1.6; }
+  .code-block { background: var(--color-background-tertiary); border-radius: var(--border-radius-md); padding: 12px 14px; font-family: var(--font-mono); font-size: 13px; color: var(--color-text-primary); margin-bottom: 14px; white-space: pre; overflow-x: auto; border: 0.5px solid var(--color-border-tertiary); }
+  .output-line { color: var(--color-text-info); }
+  .question-box { background: var(--color-background-secondary); border-left: 3px solid #378ADD; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; color: var(--color-text-primary); }
+  .progress { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 0.5px solid var(--color-border-secondary); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: var(--color-text-secondary); cursor: pointer; transition: all 0.2s; }
+  .dot.done { background: var(--color-background-success); color: var(--color-text-success); border-color: var(--color-border-success); }
+  .dot.active { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { cursor: pointer; border-radius: var(--border-radius-md); font-size: 13px; padding: 8px 16px; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); }
+  button:hover { background: var(--color-background-secondary); }
+  button.primary { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+  .step-label { font-size: 13px; color: var(--color-text-secondary); }
+</style>
+
+<div class="container">
+  <h2 style="font-size:18px;font-weight:500;margin:0 0 6px;color:var(--color-text-primary)">JavaScript number methods</h2>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin:0 0 1.25rem">One method at a time. Read, see, then answer a question.</p>
+  <div class="progress" id="progress"></div>
+  <div id="card"></div>
+</div>
+
+<script>
+const methods = [
+  {
+    name: "toFixed()",
+    badge: "Method 1 of 10",
+    desc: "Rounds a number to a set number of decimal places. Returns a string.",
+    code: `let price = 19.5678;\nconsole.log(price.toFixed(2));`,
+    output: `// Output: "19.57"`,
+    question: "A product costs 9.999. Use toFixed() to show it with 2 decimal places.",
+    answer: `let price = 9.999;\nconsole.log(price.toFixed(2));\n// Output: "10.00"`
+  },
+  {
+    name: "toString()",
+    badge: "Method 2 of 10",
+    desc: "Converts a number to a string. You can also pass a base (like 2 for binary).",
+    code: `let score = 100;\nconsole.log(score.toString());`,
+    output: `// Output: "100"`,
+    question: 'Convert the number 255 to a string. What does typeof give you after?',
+    answer: `let n = 255;\nlet s = n.toString();\nconsole.log(typeof s);\n// Output: "string"`
+  },
+  {
+    name: "toLocaleString()",
+    badge: "Method 3 of 10",
+    desc: "Formats a number using local conventions — great for prices and large numbers.",
+    code: `let salary = 1500000;\nconsole.log(salary.toLocaleString("en-US"));`,
+    output: `// Output: "1,500,000"`,
+    question: "Format the number 2500000 with toLocaleString() to show commas.",
+    answer: `let amount = 2500000;\nconsole.log(amount.toLocaleString("en-US"));\n// Output: "2,500,000"`
+  },
+  {
+    name: "Number()",
+    badge: "Method 4 of 10",
+    desc: "Converts a value (string, boolean, etc.) into a number.",
+    code: `console.log(Number("42"));\nconsole.log(Number(true));`,
+    output: `// Output: 42\n// Output: 1`,
+    question: 'What does Number("99.5") return? And what about Number(false)?',
+    answer: `console.log(Number("99.5")); // 99.5\nconsole.log(Number(false));  // 0`
+  },
+  {
+    name: "parseInt()",
+    badge: "Method 5 of 10",
+    desc: "Parses a string and returns a whole number (integer). Ignores decimals.",
+    code: `let price = "45.99 USD";\nconsole.log(parseInt(price));`,
+    output: `// Output: 45`,
+    question: 'What does parseInt("12.9") return? What about parseInt("abc")?',
+    answer: `console.log(parseInt("12.9")); // 12\nconsole.log(parseInt("abc"));  // NaN`
+  },
+  {
+    name: "parseFloat()",
+    badge: "Method 6 of 10",
+    desc: "Parses a string and returns a decimal number, keeping the floating point.",
+    code: `let weight = "3.75 kg";\nconsole.log(parseFloat(weight));`,
+    output: `// Output: 3.75`,
+    question: 'What is the result of parseFloat("0.99 dollars")?',
+    answer: `console.log(parseFloat("0.99 dollars"));\n// Output: 0.99`
+  },
+  {
+    name: "isNaN()",
+    badge: "Method 7 of 10",
+    desc: "Checks if a value is NaN (Not a Number). Returns true or false.",
+    code: `console.log(isNaN("hello"));\nconsole.log(isNaN(42));`,
+    output: `// Output: true\n// Output: false`,
+    question: 'What does isNaN("100") return? (Hint: it\'s a string of digits!)',
+    answer: `console.log(isNaN("100"));\n// Output: false\n// JS converts "100" to 100 first!`
+  },
+  {
+    name: "isFinite()",
+    badge: "Method 8 of 10",
+    desc: "Returns true if a number is finite (not Infinity or NaN).",
+    code: `console.log(isFinite(100));\nconsole.log(isFinite(1 / 0));`,
+    output: `// Output: true\n// Output: false`,
+    question: 'What does isFinite(-9999) return? And isFinite(Infinity)?',
+    answer: `console.log(isFinite(-9999));   // true\nconsole.log(isFinite(Infinity)); // false`
+  },
+  {
+    name: "Math.round()",
+    badge: "Method 9 of 10",
+    desc: "Rounds a number to the nearest integer. .5 rounds up.",
+    code: `console.log(Math.round(4.4));\nconsole.log(Math.round(4.5));`,
+    output: `// Output: 4\n// Output: 5`,
+    question: "What does Math.round(7.5) return? And Math.round(7.49)?",
+    answer: `console.log(Math.round(7.5));  // 8\nconsole.log(Math.round(7.49)); // 7`
+  },
+  {
+    name: "Math.abs()",
+    badge: "Method 10 of 10",
+    desc: "Returns the absolute (positive) value of a number. Removes the minus sign.",
+    code: `let loss = -250;\nconsole.log(Math.abs(loss));`,
+    output: `// Output: 250`,
+    question: "A temperature dropped by -15.7 degrees. Use Math.abs() to show just the size of the drop.",
+    answer: `let drop = -15.7;\nconsole.log(Math.abs(drop));\n// Output: 15.7`
+  }
+];
+
+let current = 0;
+let showingAnswer = false;
+const done = new Set();
+
+function renderProgress() {
+  const el = document.getElementById("progress");
+  el.innerHTML = methods.map((m, i) => {
+    let cls = "dot";
+    if (done.has(i)) cls += " done";
+    else if (i === current) cls += " active";
+    return `<div class="${cls}" onclick="goTo(${i})" title="${m.name}">${i+1}</div>`;
+  }).join("");
+}
+
+function goTo(i) {
+  current = i;
+  showingAnswer = false;
+  render();
+}
+
+function render() {
+  renderProgress();
+  const m = methods[current];
+  const card = document.getElementById("card");
+  card.innerHTML = `
+    <div class="method-card">
+      <span class="badge">${m.badge}</span>
+      <p class="method-name">${m.name}</p>
+      <p class="desc">${m.desc}</p>
+      <div class="code-block">${m.code}\n<span class="output-line">${m.output}</span></div>
+      <div class="question-box">
+        <strong style="font-size:12px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.05em">Your turn</strong><br>
+        ${m.question}
+      </div>
+      <div class="btn-row" id="btns">
+        <button onclick="tryAnswer()">I'll answer in chat ↗</button>
+        <button onclick="revealAnswer()">Show answer</button>
+      </div>
+      <div id="answer-box"></div>
+    </div>
+    <div class="nav-row">
+      <button ${current === 0 ? "disabled" : ""} onclick="prev()">← Previous</button>
+      <span class="step-label">${current + 1} / ${methods.length}</span>
+      ${current < methods.length - 1
+        ? `<button class="primary" onclick="next()">Next method →</button>`
+        : `<button class="primary" onclick="showFinal()">See combined examples ↗</button>`}
+    </div>`;
+}
+
+function tryAnswer() {
+  const m = methods[current];
+  sendPrompt("My answer for " + m.name + ": ");
+}
+
+function revealAnswer() {
+  const m = methods[current];
+  document.getElementById("answer-box").innerHTML = `
+    <div style="margin-top:12px">
+      <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 6px;text-transform:uppercase;letter-spacing:0.05em">Answer</p>
+      <div class="code-block">${m.answer}</div>
+    </div>`;
+  done.add(current);
+  renderProgress();
+}
+
+function prev() { if (current > 0) { current--; showingAnswer = false; render(); } }
+function next() { if (current < methods.length - 1) { current++; showingAnswer = false; render(); } }
+
+function showFinal() {
+  sendPrompt("I finished all 10 methods! Please show me the 2 combined examples and the final challenge problem.");
+}
+
+render();
+</script>
